@@ -1,0 +1,18 @@
+{
+  "name": "cookieparse-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "author": "Hendrik Smit",
+  "bin": {
+    "cookieparse": "./src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/cookie.ts && node --experimental-strip-types --check src/table.ts && node --experimental-strip-types --check src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/cookie.test.ts",
+    "start": "node --experimental-strip-types src/cli.ts"
+  }
+}
