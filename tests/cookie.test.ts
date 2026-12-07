@@ -55,3 +55,14 @@ test('parses json and stdin options', () => {
 test('rejects unknown flags', () => {
   assert.throws(() => parseArgs(['--wat']), /unknown option/);
 });
+
+test('parses header-prefixed lines', () => {
+  const row = parseSetCookieLine('Set-Cookie: a=b; Domain=localhost', 9);
+  assert.equal(row.name, 'a');
+  assert.equal(row.attributes.domain, 'localhost');
+});
+
+test('reports unknown attributes', () => {
+  const row = parseSetCookieLine('a=b; Weird=1', 10);
+  assert.match(row.issues.join(' '), /unknown attribute: weird/);
+});
